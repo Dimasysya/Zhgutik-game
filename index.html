@@ -1530,7 +1530,7 @@ lbCacheArr.forEach((p2,i)=>{
 let isMe=p2.uid===save.uid,on=isMe||isOnline(p2.uid,p2.nick),d=document.createElement('div');
 d.className='aitem'+(isMe?' done':'');d.style.cursor='pointer';
 d.onclick=()=>openPlayerProfile(i);
-let pIc=(p2.pet&&PETS.find(v=>v.id===p2.pet))?(PETS.find(v=>v.id===p2.pet).ic+' '):'';
+let isDev=(p2.nick.toLowerCase()==='dimasysya'),pIc=(p2.pet&&PETS.find(v=>v.id===p2.pet))?(PETS.find(v=>v.id===p2.pet).ic+' '):'';
 let val=getSc(p2),rightTxt=lbTab==='time'?('⏱️ '+fmtPlayTime(val)):('👑 '+val);
 let bdgHtml=isDev?'<span style="background:#7f4f24;color:#fff;padding:0 4px;border-radius:4px;font-size:8.5px;border:1px solid #b08968">Мопсик</span> ':(p2.badge?'<span style="background:#0284c7;color:#fff;padding:0 4px;border-radius:4px;font-size:8.5px">'+String(p2.badge).replace(/</g,'&lt;')+'</span> ':'');
 d.innerHTML='<b>#'+(i+1)+' '+(on?'🟢 ':'⚫ ')+(i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':'')+bdgHtml+pIc+p2.nick+(isMe?' (Вы)':'')+'</b> <span style="color:#ffd166;float:right">'+rightTxt+'</span><br><span style="color:#adb5bd">⏱️ '+fmtPlayTime(p2.playSec)+' | 🧬 '+Math.round(p2.dna||0)+' | 🩸 '+(p2.hcGems||0)+' | 🏆 '+p2.ach+'/130 | 🏰 '+(p2.tw||1)+'/76 | 🌊 '+(p2.wv||0)+'</span>';
